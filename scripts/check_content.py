@@ -12,9 +12,8 @@ def frontmatter(path):
     return meta, where, lines
   for number, line in enumerate(lines[1:], 2):
     if line.strip() == "---":
-      if line.strip() == "---":
         break
-      key, _, value = line.paritition(":")
+      key, _, value = line.partition(":")
       meta[key.strip()] = value.strip().strip('"')
       where[key.strip()] = number
   return meta, where, lines
@@ -26,12 +25,12 @@ def main():
     meta, where, lines = frontmatter(path)
     for key in REQUIRED:
       if not meta.get(key):
-        violations.append(f'{path.name}:{where.get(key,1)}: missing requried key "{key}"')
+        violations.append(f'{path.name}:{where.get(key,1)}: missing required key "{key}"')
     if meta.get("date"):
       try:
         published = date.fromisoformat(meta["date"])
       except ValueError:
-        violations.append(f'{path.name}:{where['date']}: date "{meta["date"]}" is not YYY-MM-DD')
+        violations.append(f'{path.name}:{where['date']}: date "{meta["date"]}" is not YYYY-MM-DD')
       else:
         if published > date.today():
           violations.append(f"{path.name}:{where['date']}: date {published} is in the future")
@@ -39,8 +38,8 @@ def main():
       for alt, target in re.findall(r"!\[(.*?)\]\((.*?)\)", line):
         if not alt.strip() or alt.strip().lower() == "image":
           violations.append(f"{path.name}:{number}: image {target} has no alt text")
-        if not (CONTENT / target).exits():
-          violations.append(f"{path.name}:{number}: image {target} has no alt exte")
+        if not (CONTENT / target).exists():
+          violations.append(f"{path.name}:{number}: image {target} does not exist)
       for text, target in re.findall(r"(?<!!)\[(.*?)\]\((.*?)\)", line): 
           if target.startswith(("http", "mailto:", "#")):
             continue
