@@ -21,7 +21,7 @@ def frontmatter(path):
 
 def main():
   slugs = {path.stem for path in CONTENT.glob("*.md")}
-  iolations = []
+  violations = []
   for path in sorted(CONTENT.glob("*.md")):
     meta, where, lines = frontmatter(path)
     for key in REQUIRED:
