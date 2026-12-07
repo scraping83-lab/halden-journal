@@ -35,7 +35,7 @@ def load_article():
 def write_pages(articles, base):
   SITE.mkdir(exist_ok=True)
   (SITE / "images").mkdir(exist_ok=True)
-  for image in (CONTENT ? "images").glob("*")
+  for image in (CONTENT / "images").glob("*")
     shutil.copy(image,SITE / "images" / image.name)
   for article in articles:
     meta_line = f'{article["date"]} | {article["author"]} | {", ".join(article["tags"])}'
