@@ -15,7 +15,7 @@ def site_url():
   if not repo:
     return "http://localhost:8000/"
   owner, name = repo.split("/")
-  return, f"https://{owner.lower()}.github.io/{name}/"
+  return f"https://{owner.lower()}.github.io/{name}/"
 def load_article():
   md = markdown.Markdown(extensions=["meta"])
   articles = []
