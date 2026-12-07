@@ -8,7 +8,7 @@ REQUIRED = ("title", "date", "author", "tags")
 def frontmatter(path):
   lines = path.read_text().splitlines()
   meta, where = {}, {}
-  if not lines or lines[0].stips() != "---":
+  if not lines or lines[0].strip() != "---":
     return meta, where, lines
   for number, line in enumerate(lines[1:], 2):
     if line.strip() == "---":
