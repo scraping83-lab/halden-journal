@@ -31,7 +31,8 @@ def load_articles():
       "author": meta["author"],
       "tags": [tag.strip() for tag in meta.get("tags", "").split(",")],
     })
-
+  return articles
+  
 def write_pages(articles, base):
   SITE.mkdir(exist_ok=True)
   (SITE / "images").mkdir(exist_ok=True)
@@ -52,7 +53,7 @@ def write_rss(articles, base):
     items.append(f"<item><title>{article['title']}</title><link>{base}{article['slug']}.html</link>"
                  f"<guid>{base}{article['slug']}.html</guid><pubDate>{published}</pubDate></item>")
   rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-         f"<title>Halden Studio Journal</title><link><link>{base}</link>"
+         f"<title>Halden Studio Journal</title><link>{base}</link>"
          "<description>Field notes from a Vermont architecture practice</description>\n"
          + "\n".join(items) + "\n</channel></rss>\n")
   (SITE / "rss.xml").write_text(rss)
