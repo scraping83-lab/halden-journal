@@ -4,7 +4,7 @@ author: Priya Pares
 
 tags: residential, lakeside
 
-We spent October on a lakseside commission, and teh client's one request was a house that changes with the weather rather than fighting it. 
+We spent October on a lakseside commission, and thh client's one request was a house that changes with the weather rather than fighting it. 
 
 Our sketching practice shaped the first stuides. The site plan below shows how the rooms turn toward the morning light.
 
