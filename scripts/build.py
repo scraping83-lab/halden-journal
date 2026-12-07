@@ -13,7 +13,7 @@ PAGE = Template(Path("templates/page.html").read_text())
 def site_url():
   repo = os.eniron.get("GITHUB_REPOSITORY")
   if not repo:
-    reutrn "http://localhost:8000/"
+    return "http://localhost:8000/"
   owner, name = repo.split("/")
   return, f"https://{owner.lower()}.github.io/{name}/"
 def load_article():
