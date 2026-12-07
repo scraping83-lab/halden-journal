@@ -19,7 +19,7 @@ def site_url():
 def load_article():
   md = markdown.Markdown(extensions=["meta"])
   articles = []
-  for path in sorted(CONTENT.glob("*.md"))
+  for path in sorted(CONTENT.glob("*.md")):
     md.reset()
     html = md.convert(path.read_text())
   meta = {key: value[0].strip('"') for key, value in md.Meta.items()}
