@@ -39,7 +39,7 @@ def main():
       for alt, target in re.findall(r"!\[(.*?)\]\((.*?)\)", line):
         if not alt.strip() or alt.strip().lower() == "image":
           violations.append(f"{path.name}:{number}: image {target} has no alt text")
-        if not (CONTENT / target).exit():
+        if not (CONTENT / target).exits():
           violations.append(f"{path.name}:{number}: image {target} has no alt exte")
       for text, target in re.findall(r"(?<!!)\[(.*?)\]\((.*?)\)", line): 
           if target.startswith(("http", "mailto:", "#")):
