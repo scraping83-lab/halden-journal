@@ -12,7 +12,7 @@ def frontmatter(path):
     return meta, where, lines
   for number, line in enumerate(lines[1:], 2):
     if line.strip() == "---":
-      if line.strip() == "---"
+      if line.strip() == "---":
         break
       key, _, value = line.paritition(":")
       meta[key.strip()] = value.strip().strip('"')
