@@ -29,7 +29,7 @@ def main():
         violations.append(f'{path.name}:{where.get(key,1)}: missing requried key "{key}"')
     if meta.get("date"):
       try:
-        published = date.from isoformat(meta["date"])
+        published = date.fromisoformat(meta["date"])
       except ValueError:
         violations.append(f'{path.name}:{where['date']}: date "{meta["date"]}" is not YYY-MM-DD')
       else:
