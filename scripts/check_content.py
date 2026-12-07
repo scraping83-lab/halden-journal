@@ -12,10 +12,10 @@ def frontmatter(path):
     return meta, where, lines
   for number, line in enumerate(lines[1:], 2):
     if line.strip() == "---":
-        break
-      key, _, value = line.partition(":")
-      meta[key.strip()] = value.strip().strip('"')
-      where[key.strip()] = number
+      break
+    key, _, value = line.partition(":")
+    meta[key.strip()] = value.strip().strip('"')
+    where[key.strip()] = number
   return meta, where, lines
 
 def main():
@@ -39,7 +39,7 @@ def main():
         if not alt.strip() or alt.strip().lower() == "image":
           violations.append(f"{path.name}:{number}: image {target} has no alt text")
         if not (CONTENT / target).exists():
-          violations.append(f"{path.name}:{number}: image {target} does not exist)
+          violations.append(f"{path.name}:{number}: image {target} does not exist")
       for text, target in re.findall(r"(?<!!)\[(.*?)\]\((.*?)\)", line): 
           if target.startswith(("http", "mailto:", "#")):
             continue
